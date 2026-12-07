@@ -1,5 +1,8 @@
 # Cangelog
 All changes to this project will be documented in this file
+## [0.6.5] - 2026-12-07
+### Fixed
+- `AllocVec::extend` to only reserve if the iterator's lower bound is equal to its upper bound
 ## [0.6.4] - 2026-11-26
 ### Added
 - `Clone` implementation for for all `AllocVec` where `T: Clone` and `A: Clone`
@@ -116,6 +119,7 @@ All changes to this project will be documented in this file
 - Custom containers
 - Arena allocator implementation
 
+[0.6.5]: https://crates.io/crates/leimu-mem/0.6.5
 [0.6.4]: https://crates.io/crates/leimu-mem/0.6.4
 [0.6.3]: https://crates.io/crates/leimu-mem/0.6.3
 [0.6.2]: https://crates.io/crates/leimu-mem/0.6.2

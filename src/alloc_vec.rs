@@ -1316,10 +1316,12 @@ impl<T, A, R, S> Extend<T>
 
     fn extend<I: IntoIterator<Item = T>>(&mut self, iter: I) {
         let iter = iter.into_iter();
-        if let (_, Some(len)) = iter.size_hint() {
+        if let (lo, Some(hi)) = iter.size_hint()
+            && lo == hi
+        {
             self.reserve_exact(R::grow_infallible(
                 self.capacity(),
-                self.len().into_usize() + len
+                self.len().into_usize() + lo
             ));
         }
         for item in iter {
